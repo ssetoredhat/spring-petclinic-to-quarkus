@@ -23,6 +23,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.samples.petclinic.api.dto.PagedResponse;
 import org.springframework.samples.petclinic.api.dto.VetDto;
 import org.springframework.samples.petclinic.vet.VetRepository;
+import org.springframework.samples.petclinic.vet.Vets;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
