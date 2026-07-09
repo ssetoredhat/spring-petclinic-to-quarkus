@@ -1,13 +1,13 @@
 #!/bin/bash
 
-# Start both backend and frontend servers for Spring PetClinic
+# Start both backend and frontend servers for PetClinic (Quarkus + Next.js)
 
 echo "========================================"
-echo "Starting Spring PetClinic Servers"
+echo "Starting PetClinic Servers (Quarkus)"
 echo "========================================"
 echo ""
-echo "Backend: http://localhost:8080"
-echo "Frontend: http://localhost:3000"
+echo "Backend: http://localhost:8080 (Quarkus)"
+echo "Frontend: http://localhost:3000 (Next.js)"
 echo ""
 echo "Press Ctrl+C to stop all servers"
 echo "========================================"
@@ -27,12 +27,12 @@ cleanup() {
 # Set trap to cleanup on Ctrl+C
 trap cleanup INT TERM
 
-# Start backend
-echo "Starting backend server..."
+# Start backend (Quarkus)
+echo "Starting Quarkus backend server..."
 cd "$SCRIPT_DIR/backend"
-mvn spring-boot:run > /dev/null 2>&1 &
+mvn quarkus:dev > /dev/null 2>&1 &
 BACKEND_PID=$!
-echo "Backend started (PID: $BACKEND_PID)"
+echo "Quarkus backend started (PID: $BACKEND_PID)"
 
 # Wait a bit for backend to start
 sleep 5
@@ -46,8 +46,8 @@ echo "Frontend started (PID: $FRONTEND_PID)"
 
 echo ""
 echo "Both servers are running!"
-echo "Backend: http://localhost:8080 (PID: $BACKEND_PID)"
-echo "Frontend: http://localhost:3000 (PID: $FRONTEND_PID)"
+echo "Backend: http://localhost:8080 (Quarkus dev mode, PID: $BACKEND_PID)"
+echo "Frontend: http://localhost:3000 (Next.js, PID: $FRONTEND_PID)"
 echo ""
 echo "Press Ctrl+C to stop all servers"
 
