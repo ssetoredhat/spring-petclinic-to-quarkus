@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // Disable development indicators
+  devIndicators: false,
 };
 
 export default nextConfig;
