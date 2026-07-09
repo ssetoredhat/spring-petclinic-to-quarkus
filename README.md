@@ -47,17 +47,25 @@ spring-petclinic-to-quarkus/
 
 ### Quick Start (Both Servers)
 
-**Windows:**
+**Start servers:**
 ```bash
+# Windows
 start-servers.bat
-```
 
-**Linux/Mac:**
-```bash
+# Linux/Mac
 ./start-servers.sh
 ```
 
-This will start both backend and frontend servers simultaneously.
+**Stop servers:**
+```bash
+# Windows
+stop-servers.bat
+
+# Linux/Mac
+./stop-servers.sh
+```
+
+This will start/stop both backend and frontend servers simultaneously.
 
 ### Running Servers Individually
 

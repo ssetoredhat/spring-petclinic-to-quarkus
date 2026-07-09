@@ -19,23 +19,34 @@ The project demonstrates a modern full-stack architecture with:
 
 ### Quick Start (Both Servers)
 
-To start both backend and frontend servers at once:
-
-**Windows:**
+**Start servers:**
 ```bash
+# Windows
 start-servers.bat
-```
 
-**Linux/Mac/Git Bash:**
-```bash
+# Linux/Mac/Git Bash
 ./start-servers.sh
 ```
 
-The script will:
+**Stop servers:**
+```bash
+# Windows
+stop-servers.bat
+
+# Linux/Mac/Git Bash
+./stop-servers.sh
+```
+
+The start script will:
 - Start backend on http://localhost:8080
 - Start frontend on http://localhost:3000
 - Windows: Opens separate command windows for each server
-- Linux/Mac: Runs both in background, press Ctrl+C to stop both
+- Linux/Mac: Runs both in background
+
+The stop script will:
+- Kill all Java processes (backend)
+- Kill all Node.js processes (frontend)
+- Clean shutdown of both servers
 
 ### Backend (Spring Boot)
 
