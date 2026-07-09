@@ -24,14 +24,19 @@ spring-petclinic-to-quarkus/
 ### Backend (Spring Boot)
 - **Port**: 8080
 - **Framework**: Spring Boot 4.1.0
+- **Type**: Pure REST API (Thymeleaf removed)
 - **Database**: H2 (in-memory, default) / MySQL / PostgreSQL
 - **API**: RESTful endpoints under `/api/*`
+- **XML Support**: Legacy `/vets` endpoint for XML response
 
 ### Frontend (Next.js)
 - **Port**: 3000 (development)
 - **Framework**: Next.js 16.2.10 + React
 - **UI**: React Bootstrap (Bootstrap 5)
-- **API Client**: Axios + SWR
+- **API Client**: Axios for API calls
+- **Data Fetching**: SWR for caching and revalidation
+- **Form Validation**: React Hook Form + Zod schemas
+- **Routing**: Next.js App Router
 
 ## Getting Started
 
@@ -70,11 +75,26 @@ The frontend will be available at http://localhost:3000
 - http://localhost:3000/oups - Error demonstration page
 
 ### Backend (Spring Boot)
-- http://localhost:8080/api/owners - Owners REST API
-- http://localhost:8080/api/vets - Veterinarians REST API
-- http://localhost:8080/api/pet-types - Pet Types REST API
-- http://localhost:8080/vets - XML response (legacy compatibility)
-- http://localhost:8080/actuator - Spring Boot Actuator endpoints
+
+**REST API Endpoints:**
+- `GET /api/owners?page={page}&lastName={lastName}` - Search/list owners (paginated)
+- `GET /api/owners/{ownerId}` - Get owner details with pets and visits
+- `POST /api/owners` - Create new owner
+- `PUT /api/owners/{ownerId}` - Update owner
+- `GET /api/vets?page={page}` - Get veterinarians (paginated)
+- `GET /api/vets/all` - Get all veterinarians
+- `GET /api/pet-types` - Get all pet types
+- `POST /api/owners/{ownerId}/pets` - Add pet to owner
+- `PUT /api/owners/{ownerId}/pets/{petId}` - Update pet
+- `POST /api/owners/{ownerId}/pets/{petId}/visits` - Add visit
+- `GET /api/oups` - Trigger exception (error demo)
+
+**Legacy Endpoints:**
+- `GET /vets` - XML response (for backward compatibility)
+
+**Actuator:**
+- `GET /actuator/health` - Health check
+- `GET /actuator/*` - Other actuator endpoints
 
 ## Development
 
@@ -115,6 +135,30 @@ npm run build
 npm run start
 ```
 
+## Features
+
+### Backend Features
+- ✅ **Pure REST API**: Removed Thymeleaf, MVC controllers, and static resources
+- ✅ **Cross-Origin Support**: CORS enabled for http://localhost:3000
+- ✅ **XML Support**: Legacy `/vets` endpoint returns XML using JAXB
+- ✅ **Validation**: Jakarta Bean Validation for API requests
+- ✅ **Error Handling**: Global exception handler with structured error responses
+- ✅ **Caching**: Caffeine cache for veterinarians list
+- ✅ **Multiple Databases**: H2, MySQL, PostgreSQL support
+
+### Frontend Features
+- ✅ **Modern SPA**: Built with Next.js App Router and React
+- ✅ **Responsive UI**: React Bootstrap components
+- ✅ **Form Validation**: Client-side validation with Zod schemas
+- ✅ **Data Caching**: SWR for automatic revalidation and caching
+- ✅ **TypeScript**: Full type safety
+- ✅ **URL Compatibility**: Maintains original Spring MVC URL structure
+  - `/owners` - Owner search and list
+  - `/owners/{id}` - Owner details
+  - `/vets.html` - Veterinarians list
+  - `/vets` - XML API (proxied to Spring Boot)
+- ✅ **Clean Development**: DevTools indicators disabled for distraction-free coding
+
 ## Database Configuration
 
 By default, the application uses an H2 in-memory database. To use MySQL or PostgreSQL:
@@ -125,6 +169,8 @@ mvn spring-boot:run -Dspring-boot.run.profiles=mysql
 # or
 mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
+
+Database schemas are located in `backend/src/main/resources/db/{h2,mysql,postgres}/`.
 
 ## License
 
