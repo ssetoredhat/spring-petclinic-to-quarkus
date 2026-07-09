@@ -32,15 +32,6 @@ mvn spring-boot:run
 ```
 The backend will be available at http://localhost:8080/
 
-**Run with specific database profile:**
-```bash
-cd backend
-# MySQL
-mvn spring-boot:run -Dspring-boot.run.profiles=mysql
-
-# PostgreSQL
-mvn spring-boot:run -Dspring-boot.run.profiles=postgres
-```
 
 **Run backend tests:**
 ```bash
@@ -116,17 +107,6 @@ mvn spring-boot:build-image
 docker run -p 8080:8080 docker.io/library/spring-petclinic:latest
 ```
 
-### Database Containers
-
-**Start database containers:**
-```bash
-cd backend
-# MySQL
-docker compose up mysql
-
-# PostgreSQL
-docker compose up postgres
-```
 
 ## Architecture
 
@@ -189,15 +169,13 @@ The backend is a pure REST API (Thymeleaf and MVC controllers removed):
 
 ## Database Configuration
 
-**Default**: H2 in-memory database (for development)
+**H2 in-memory database** (for development):
 - H2 console: http://localhost:8080/h2-console
 - JDBC URL is printed at startup: `jdbc:h2:mem:<uuid>`
+- Username: `sa`
+- Password: (empty)
 
-**Profiles**: Switch databases using Spring profiles (`spring.profiles.active`):
-- `mysql` - MySQL database
-- `postgres` - PostgreSQL database
-
-Database schemas are in `backend/src/main/resources/db/{h2,mysql,postgres}/`.
+Database schema is in `backend/src/main/resources/db/h2/`.
 
 ## Important URLs
 
@@ -237,11 +215,9 @@ Database schemas are in `backend/src/main/resources/db/{h2,mysql,postgres}/`.
 
 ### Test Application Entry Points
 
-For rapid development feedback, run these main classes:
+For rapid development feedback, run this main class:
 
 - **`PetClinicIntegrationTests.main()`** - Uses H2 database with Spring Boot DevTools
-- **`MysqlTestApplication.main()`** - Uses MySQL via Testcontainers
-- **`PostgresIntegrationTests`** - Uses PostgreSQL via Docker Compose
 
 These classes serve dual purposes: runnable applications for development AND integration tests.
 

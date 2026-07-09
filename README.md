@@ -25,7 +25,7 @@ spring-petclinic-to-quarkus/
 - **Port**: 8080
 - **Framework**: Spring Boot 4.1.0
 - **Type**: Pure REST API (Thymeleaf removed)
-- **Database**: H2 (in-memory, default) / MySQL / PostgreSQL
+- **Database**: H2 in-memory database
 - **API**: RESTful endpoints under `/api/*`
 - **XML Support**: Legacy `/vets` endpoint for XML response
 
@@ -42,7 +42,7 @@ spring-petclinic-to-quarkus/
 
 ### Prerequisites
 - Java 17 or later
-- Node.js 18 or later (for frontend development)
+- Node.js 18 or later
 - Maven 3.6+
 
 ### Running the Backend
@@ -144,7 +144,7 @@ npm run start
 - ✅ **Validation**: Jakarta Bean Validation for API requests
 - ✅ **Error Handling**: Global exception handler with structured error responses
 - ✅ **Caching**: Caffeine cache for veterinarians list
-- ✅ **Multiple Databases**: H2, MySQL, PostgreSQL support
+- ✅ **H2 Database**: In-memory database for development
 
 ### Frontend Features
 - ✅ **Modern SPA**: Built with Next.js App Router and React
@@ -161,16 +161,14 @@ npm run start
 
 ## Database Configuration
 
-By default, the application uses an H2 in-memory database. To use MySQL or PostgreSQL:
+The application uses an H2 in-memory database for development.
 
-```bash
-cd backend
-mvn spring-boot:run -Dspring-boot.run.profiles=mysql
-# or
-mvn spring-boot:run -Dspring-boot.run.profiles=postgres
-```
+- **H2 Console**: http://localhost:8080/h2-console
+- **JDBC URL**: Printed at startup (e.g., `jdbc:h2:mem:<uuid>`)
+- **Username**: `sa`
+- **Password**: (empty)
 
-Database schemas are located in `backend/src/main/resources/db/{h2,mysql,postgres}/`.
+Database schema is located in `backend/src/main/resources/db/h2/`.
 
 ## License
 
