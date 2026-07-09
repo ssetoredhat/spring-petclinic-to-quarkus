@@ -17,6 +17,26 @@ The project demonstrates a modern full-stack architecture with:
 
 ## Build and Run Commands
 
+### Quick Start (Both Servers)
+
+To start both backend and frontend servers at once:
+
+**Windows:**
+```bash
+start-servers.bat
+```
+
+**Linux/Mac/Git Bash:**
+```bash
+./start-servers.sh
+```
+
+The script will:
+- Start backend on http://localhost:8080
+- Start frontend on http://localhost:3000
+- Windows: Opens separate command windows for each server
+- Linux/Mac: Runs both in background, press Ctrl+C to stop both
+
 ### Backend (Spring Boot)
 
 **Build the backend:**

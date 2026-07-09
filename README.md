@@ -45,23 +45,35 @@ spring-petclinic-to-quarkus/
 - Node.js 18 or later
 - Maven 3.6+
 
-### Running the Backend
+### Quick Start (Both Servers)
 
+**Windows:**
+```bash
+start-servers.bat
+```
+
+**Linux/Mac:**
+```bash
+./start-servers.sh
+```
+
+This will start both backend and frontend servers simultaneously.
+
+### Running Servers Individually
+
+**Backend:**
 ```bash
 cd backend
 mvn spring-boot:run
 ```
-
 The backend will be available at http://localhost:8080
 
-### Running the Frontend
-
+**Frontend:**
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-
 The frontend will be available at http://localhost:3000
 
 ## Available URLs
