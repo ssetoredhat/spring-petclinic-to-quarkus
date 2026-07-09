@@ -1,0 +1,300 @@
+/*
+ * Spring PetClinic styles
+ */
+
+// Color variables
+$spring-green: #6db33f;
+$spring-dark-green: #5fa134;
+$spring-brown: #34302d;
+$spring-grey: #838789;
+$spring-light-grey: #f1f1f1;
+
+// Body and text
+body {
+  background-color: #ffffff;
+  color: $spring-brown;
+  font-family: var(--font-varela-round), 'Varela Round', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 400;
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-montserrat), 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: $spring-brown;
+  margin: 0;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 24px;
+  line-height: 30px;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  margin-bottom: 10px;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+}
+
+h3 {
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+strong {
+  font-weight: 700;
+  font-family: var(--font-montserrat), 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+a {
+  color: $spring-dark-green;
+  text-decoration: none;
+
+  &:hover {
+    color: $spring-dark-green;
+  }
+}
+
+// Table links should be blue (Bootstrap default)
+.table a {
+  color: #0d6efd;
+  text-decoration: none;
+
+  &:hover {
+    color: #0a58ca;
+    text-decoration: underline;
+  }
+}
+
+// Navbar
+.navbar {
+  border-top: 4px solid $spring-green;
+  background-color: $spring-brown;
+  margin-bottom: 0;
+  border-bottom: 0;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+
+  a.navbar-brand {
+    background: url('/images/spring-logo-dataflow.png') -1px -1px no-repeat;
+    margin: 12px 0 6px;
+    width: 229px;
+    height: 46px;
+    display: inline-block;
+    text-decoration: none;
+    padding: 0;
+
+    span {
+      display: block;
+      width: 229px;
+      height: 46px;
+      background: url('/images/spring-logo-dataflow.png') -1px -48px no-repeat;
+      opacity: 0;
+      transition: opacity 0.12s ease-in-out;
+    }
+
+    &:hover span {
+      opacity: 1;
+    }
+  }
+
+  .navbar-nav {
+    .nav-link {
+      font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+      text-shadow: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 28px 10px;
+      transition: all 0.15s;
+      text-transform: uppercase;
+      color: $spring-grey;
+
+      &:hover {
+        color: #eeeeee;
+        background-color: $spring-green;
+      }
+
+      .fa {
+        margin-right: 4px;
+      }
+    }
+  }
+
+  .navbar-toggler {
+    border-width: 0;
+
+    .navbar-toggler-icon {
+      width: 19px;
+      height: 3px;
+    }
+  }
+}
+
+// Container
+.xd-container {
+  margin-top: 40px;
+  margin-bottom: 100px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+// Tables
+.table {
+  > thead > tr > th {
+    background-color: lighten($spring-brown, 3%);
+    color: $spring-light-grey;
+    border-color: $spring-brown;
+  }
+
+  > tbody > tr > td {
+    vertical-align: middle;
+    border-color: $spring-brown;
+  }
+
+  &.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+}
+
+// table-condensed has no borders
+table.table-condensed,
+table.table-condensed thead,
+table.table-condensed tbody,
+table.table-condensed tfoot,
+table.table-condensed tr,
+table.table-condensed th,
+table.table-condensed td {
+  border: none !important;
+  border-style: none !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+}
+
+.table-condensed,
+.table-condensed thead,
+.table-condensed tbody,
+.table-condensed tfoot,
+.table-condensed tr,
+.table-condensed th,
+.table-condensed td {
+  border: none !important;
+  border-style: none !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
+}
+
+// Buttons
+.btn-primary {
+  margin-top: 12px;
+  border-width: 2px;
+  transition: border 0.15s;
+  color: $spring-light-grey;
+  background: $spring-brown;
+  border-color: $spring-green;
+  border-radius: 0;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &.active {
+    background-color: $spring-brown;
+    border-color: $spring-brown;
+  }
+}
+
+// Logo
+.logo {
+  width: 200px;
+}
+
+// Custom pagination (not Bootstrap pagination component)
+// Page number links should be blue (Bootstrap default), not green
+div > span > a {
+  margin: 0 2px;
+  color: #0d6efd; // Bootstrap blue
+
+  &:hover {
+    color: #0a58ca; // Bootstrap blue hover
+    text-decoration: underline;
+  }
+}
+
+div > span > span {
+  margin: 0 2px;
+}
+
+// Pagination icon links (enabled)
+a.fa-fast-backward,
+a.fa-step-backward,
+a.fa-step-forward,
+a.fa-fast-forward {
+  margin: 0;
+  color: #0d6efd; // Bootstrap blue for enabled icons
+
+  &:hover {
+    color: #0a58ca; // Darker blue on hover
+  }
+}
+
+// Disabled pagination icons (in span, not a)
+span.fa-fast-backward,
+span.fa-step-backward,
+span.fa-step-forward,
+span.fa-fast-forward {
+  margin: 0;
+  color: #000; // Black for disabled state
+}
+
+// Forms
+.help-block {
+  color: lighten($spring-brown, 50%);
+}
+
+// Horizontal rule
+hr {
+  border-top: 1px dotted $spring-brown;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .navbar-toggler {
+    position: absolute;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+  }
+
+  .navbar a.navbar-brand {
+    display: block;
+    margin: 0 auto;
+    width: 148px;
+    height: 50px;
+    float: none;
+    background: url('/images/spring-logo-dataflow-mobile.png') 0 center no-repeat;
+
+    span {
+      display: none;
+    }
+  }
+
+  .navbar {
+    border-top-width: 0;
+  }
+
+  .xd-container {
+    margin-top: 20px;
+    margin-bottom: 30px;
+  }
+}

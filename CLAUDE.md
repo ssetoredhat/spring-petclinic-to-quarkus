@@ -4,73 +4,119 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the Spring PetClinic sample application - a Spring Boot web application demonstrating best practices for Spring MVC, Spring Data JPA, and Thymeleaf. The project uses Maven for builds and requires Java 17 or newer.
+This is a modernized version of the Spring PetClinic sample application with a separated frontend and backend:
 
-The repository name suggests this may be a migration project from Spring to Quarkus, but currently contains the standard Spring Boot PetClinic implementation.
+- **Backend** (`backend/`): Spring Boot 4.1.0 REST API with Spring Data JPA
+- **Frontend** (`frontend/`): Next.js 16.2.10 + React SPA with React Bootstrap
+
+The project demonstrates a modern full-stack architecture with a RESTful API backend and SPA frontend.
 
 ## Build and Run Commands
 
-### Build the application
+### Backend (Spring Boot)
+
+**Build the backend:**
 ```bash
-./mvnw clean package
+cd backend
+mvn clean package
 ```
 
-### Run the application locally
+**Run the backend:**
 ```bash
-./mvnw spring-boot:run
+cd backend
+mvn spring-boot:run
 ```
-The application will be available at http://localhost:8080/
+The backend will be available at http://localhost:8080/
 
-### Run with specific database profile
+**Run with specific database profile:**
 ```bash
+cd backend
 # MySQL
-./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql
+mvn spring-boot:run -Dspring-boot.run.profiles=mysql
 
 # PostgreSQL
-./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres
+mvn spring-boot:run -Dspring-boot.run.profiles=postgres
 ```
 
-### Run tests
+**Run backend tests:**
 ```bash
-./mvnw test
+cd backend
+mvn test
 ```
 
-### Run a single test class
+**Run a single test class:**
 ```bash
-./mvnw test -Dtest=OwnerControllerTests
+cd backend
+mvn test -Dtest=OwnerControllerTests
 ```
 
-### Run a single test method
+**Run a single test method:**
 ```bash
-./mvnw test -Dtest=OwnerControllerTests#testMethod
+cd backend
+mvn test -Dtest=OwnerControllerTests#testMethod
 ```
 
-### Code formatting and validation
+**Code formatting and validation:**
 ```bash
+cd backend
 # Validate Spring Java formatting
-./mvnw spring-javaformat:validate
+mvn spring-javaformat:validate
 
 # Apply Spring Java formatting
-./mvnw spring-javaformat:apply
+mvn spring-javaformat:apply
 
 # Run checkstyle
-./mvnw checkstyle:check
+mvn checkstyle:check
 ```
 
-### Compile CSS from SCSS
-```bash
-./mvnw package -P css
-```
-This recompiles `src/main/scss/petclinic.scss` to `src/main/resources/static/resources/css/petclinic.css` with Bootstrap.
+### Frontend (Next.js)
 
-### Build container image
+**Install dependencies:**
 ```bash
-./mvnw spring-boot:build-image
+cd frontend
+npm install
+```
+
+**Run development server:**
+```bash
+cd frontend
+npm run dev
+```
+The frontend will be available at http://localhost:3000/
+
+**Build for production:**
+```bash
+cd frontend
+npm run build
+npm run start
+```
+
+**Run frontend tests:**
+```bash
+cd frontend
+npm test
+```
+
+**Type checking:**
+```bash
+cd frontend
+npm run typecheck
+```
+
+### Backend Container Image
+
+**Build container image:**
+```bash
+cd backend
+mvn spring-boot:build-image
 docker run -p 8080:8080 docker.io/library/spring-petclinic:latest
 ```
 
-### Start database containers
+### Database Containers
+
+**Start database containers:**
 ```bash
+cd backend
 # MySQL
 docker compose up mysql
 
@@ -80,15 +126,33 @@ docker compose up postgres
 
 ## Architecture
 
-### Package Structure
+### Backend Package Structure (`backend/src/main/java`)
 
-The application follows a feature-based package organization:
+The backend follows a feature-based package organization:
 
 - **`org.springframework.samples.petclinic`** - Root package with main application class
+  - **`api`** - REST API controllers (`OwnerApiController`, `VetApiController`, `OupsApiController`)
   - **`model`** - Base entity classes (`BaseEntity`, `NamedEntity`, `Person`)
-  - **`owner`** - Owner domain: entities (`Owner`, `Pet`, `Visit`, `PetType`), repositories, controllers, validators
-  - **`vet`** - Veterinarian domain: entities (`Vet`, `Specialty`), repository, controllers
+  - **`owner`** - Owner domain: entities (`Owner`, `Pet`, `Visit`, `PetType`), repositories, MVC controllers, validators
+  - **`vet`** - Veterinarian domain: entities (`Vet`, `Specialty`), repository, MVC controllers
   - **`system`** - System-level components: cache configuration, web configuration, welcome/error controllers
+
+### Frontend Structure (`frontend/src`)
+
+- **`app/`** - Next.js App Router pages
+  - **`owners/`** - Owner-related pages (list, details, edit)
+  - **`vets.html/`** - Veterinarians list page
+  - **`vets/`** - XML API route handler (proxies to Spring Boot)
+  - **`oups/`** - Error demonstration page
+- **`components/`** - Reusable React components
+  - **`layout/`** - Navbar, Footer
+  - **`owners/`** - Owner-specific components
+  - **`vets/`** - Vet-specific components
+- **`lib/`** - Utilities and API clients
+  - **`api/`** - Axios-based API clients
+  - **`hooks/`** - Custom React hooks (SWR)
+  - **`schemas/`** - Zod validation schemas
+  - **`types/`** - TypeScript type definitions
 
 ### Key Architectural Patterns
 
