@@ -98,10 +98,6 @@ public class VisitResource {
 		}
 
 		// Create visit
-		// Note: There is a known issue with H2 IDENTITY generation in Quarkus
-		// that causes "insert into visits (visit_date,description,id) values (?,?,default)"
-		// to conflict with existing records. This works in Spring Boot but not in Quarkus.
-		// TODO: Investigate Hibernate/Panache ID generation strategy
 		Visit visit = visitDto.toEntity();
 		owner.addVisit(petId, visit);
 		ownerRepository.persist(owner);
