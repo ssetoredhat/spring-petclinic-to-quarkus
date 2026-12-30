@@ -1,80 +1,76 @@
-# Spring PetClinic with Next.js Frontend
+# PetClinic: Quarkus Backend + Next.js Frontend
 
-This is a modernized version of the Spring PetClinic sample application with a Next.js/React frontend and Spring Boot REST API backend.
+A version of the Spring PetClinic sample application with the backend migrated from Spring Boot to **Quarkus**, and a separate Next.js/React SPA frontend.
+
+The REST API stays compatible with the original Spring Boot backend, so the frontend works unchanged.
 
 ## Project Structure
 
 ```
 spring-petclinic-to-quarkus/
-├── backend/              # Spring Boot REST API
+├── backend/                  # Quarkus REST API
 │   ├── src/
 │   ├── pom.xml
-│   └── target/
-├── frontend/             # Next.js/React SPA
+│   └── mvnw / mvnw.cmd       # Maven Wrapper
+├── frontend/                 # Next.js/React SPA
 │   ├── src/
-│   ├── package.json
-│   └── node_modules/
-├── CLAUDE.md            # Development guide for Claude Code
-├── LICENSE.txt
-└── README.md            # This file
+│   └── package.json
+├── start-servers.(sh|bat)    # Start backend + frontend
+├── stop-servers.(sh|bat)     # Stop backend + frontend
+├── MIGRATION_TEST_REPORT.md  # Spring Boot → Quarkus migration report
+├── TEST_RESULTS.md           # Migration test results
+├── CLAUDE.md                 # Development guide for Claude Code
+└── README.md
 ```
 
 ## Architecture
 
-### Backend (Spring Boot)
+### Backend (Quarkus)
 - **Port**: 8080
-- **Framework**: Spring Boot 4.1.0
-- **Type**: Pure REST API (Thymeleaf removed)
-- **Database**: H2 in-memory database
-- **API**: RESTful endpoints under `/api/*`
-- **XML Support**: Legacy `/vets` endpoint for XML response
+- **Framework**: Quarkus 3.37.2 (Java 21)
+- **REST**: Jakarta REST (Quarkus REST, formerly RESTEasy Reactive) with Jackson (JSON) and JAXB (XML)
+- **Persistence**: Hibernate ORM with Panache (repository pattern)
+- **Database**: H2 in-memory database, seeded from `import.sql`
+- **API**: RESTful endpoints under `/api/*`, plus the legacy `/vets` XML endpoint
 
 ### Frontend (Next.js)
 - **Port**: 3000 (development)
-- **Framework**: Next.js 16.2.10 + React
+- **Framework**: Next.js 16 (App Router) + React 19
 - **UI**: React Bootstrap (Bootstrap 5)
-- **API Client**: Axios for API calls
-- **Data Fetching**: SWR for caching and revalidation
+- **API Client**: Axios; `/api/*` is proxied to the backend through Next.js rewrites
+- **Data Fetching**: SWR
 - **Form Validation**: React Hook Form + Zod schemas
-- **Routing**: Next.js App Router
 
 ## Getting Started
 
 ### Prerequisites
-- Java 17 or later
-- Node.js 18 or later
-- Maven 3.6+
+- Java 21 or later (set `JAVA_HOME` to a valid JDK)
+- Node.js 20.9 or later
+- Maven 3.9+ (or use the bundled Maven Wrapper)
 
 ### Quick Start (Both Servers)
 
-**Start servers:**
 ```bash
 # Windows
 start-servers.bat
-
-# Linux/Mac
-./start-servers.sh
-```
-
-**Stop servers:**
-```bash
-# Windows
 stop-servers.bat
 
-# Linux/Mac
+# Linux/Mac/Git Bash
+./start-servers.sh
 ./stop-servers.sh
 ```
 
-This will start/stop both backend and frontend servers simultaneously.
+The start scripts run `mvn quarkus:dev` (backend) and `npm run dev` (frontend). Run `npm install` in `frontend/` once before the first start.
 
 ### Running Servers Individually
 
-**Backend:**
+**Backend (dev mode with live reload):**
 ```bash
 cd backend
-mvn spring-boot:run
+./mvnw quarkus:dev        # Windows: mvnw.cmd quarkus:dev
 ```
-The backend will be available at http://localhost:8080
+- API: http://localhost:8080
+- Quarkus Dev UI: http://localhost:8080/q/dev/
 
 **Frontend:**
 ```bash
@@ -82,61 +78,64 @@ cd frontend
 npm install
 npm run dev
 ```
-The frontend will be available at http://localhost:3000
+- App: http://localhost:3000
+
+The frontend proxies `/api/*` to `http://localhost:8080`. Set the `BACKEND_URL` environment variable to point to a different backend.
+
+> **Note (Windows + Git Bash):** `./mvnw` needs the `unzip` command. Without it, the wrapper downloads the `.tar.gz` distribution and fails the SHA-256 check (`Failed to validate Maven distribution SHA-256`). In that case, use `mvnw.cmd` or an installed `mvn` instead.
 
 ## Available URLs
 
 ### Frontend (Next.js)
 - http://localhost:3000/ - Welcome page
-- http://localhost:3000/owners - Find Owners
+- http://localhost:3000/owners - Find owners
+- http://localhost:3000/owners/new - Add owner
 - http://localhost:3000/owners/[id] - Owner details
 - http://localhost:3000/vets.html - Veterinarians list
-- http://localhost:3000/vets - XML API (proxies to Spring Boot)
+- http://localhost:3000/vets - Veterinarians XML (proxied to the backend)
 - http://localhost:3000/oups - Error demonstration page
 
-### Backend (Spring Boot)
+### Backend (Quarkus)
 
 **REST API Endpoints:**
-- `GET /api/owners?page={page}&lastName={lastName}` - Search/list owners (paginated)
+- `GET /api/owners?page={page}&lastName={lastName}` - Search/list owners (paginated, 1-based, 5 per page)
 - `GET /api/owners/{ownerId}` - Get owner details with pets and visits
-- `POST /api/owners` - Create new owner
+- `POST /api/owners` - Create owner
 - `PUT /api/owners/{ownerId}` - Update owner
+- `DELETE /api/owners/{ownerId}` - Delete owner
+- `GET /api/owners/{ownerId}/pets/{petId}` - Get pet
+- `POST /api/owners/{ownerId}/pets` - Add pet to owner
+- `PUT /api/owners/{ownerId}/pets/{petId}` - Update pet
+- `DELETE /api/owners/{ownerId}/pets/{petId}` - Delete pet
+- `GET /api/owners/{ownerId}/pets/{petId}/visits` - List visits
+- `POST /api/owners/{ownerId}/pets/{petId}/visits` - Add visit (date must be after today)
 - `GET /api/vets?page={page}` - Get veterinarians (paginated)
 - `GET /api/vets/all` - Get all veterinarians
 - `GET /api/pet-types` - Get all pet types
-- `POST /api/owners/{ownerId}/pets` - Add pet to owner
-- `PUT /api/owners/{ownerId}/pets/{petId}` - Update pet
-- `POST /api/owners/{ownerId}/pets/{petId}/visits` - Add visit
-- `GET /api/oups` - Trigger exception (error demo)
+- `GET /api/oups` - Trigger an exception (error demo)
 
-**Legacy Endpoints:**
-- `GET /vets` - XML response (for backward compatibility)
+**Legacy Endpoint:**
+- `GET /vets` - Veterinarians as XML
 
-**Actuator:**
-- `GET /actuator/health` - Health check
-- `GET /actuator/*` - Other actuator endpoints
-
-## Development
-
-See [CLAUDE.md](CLAUDE.md) for detailed development instructions including:
-- Build commands
-- Test execution
-- Code formatting
-- Database configuration
-- Architecture details
+**Health and Metrics** (replacing Spring Boot Actuator):
+- `GET /q/health` - Health check (`/q/health/live`, `/q/health/ready`)
+- `GET /q/metrics` - Prometheus metrics
 
 ## Testing
 
-### Backend Tests
 ```bash
 cd backend
-mvn test
+./mvnw test                                   # all tests
+./mvnw test -Dtest=OwnerResourceTest          # single class
 ```
 
-### Frontend Tests
+Tests are `@QuarkusTest` + REST Assured tests and run against the seeded H2 database.
+
+The frontend has no automated tests. Check it with:
 ```bash
 cd frontend
-npm test
+npm run lint
+npx tsc --noEmit
 ```
 
 ## Building for Production
@@ -144,9 +143,16 @@ npm test
 ### Backend
 ```bash
 cd backend
-mvn clean package
-java -jar target/spring-petclinic-*.jar
+./mvnw package
+java -jar target/quarkus-app/quarkus-run.jar
 ```
+
+Native executable (requires GraalVM, or add `-Dquarkus.native.container-build=true`):
+```bash
+./mvnw package -Dnative
+```
+
+Dockerfiles for JVM and native images are in `backend/src/main/docker/`. See [backend/README.md](backend/README.md) for details.
 
 ### Frontend
 ```bash
@@ -155,40 +161,19 @@ npm run build
 npm run start
 ```
 
-## Features
+## Database
 
-### Backend Features
-- ✅ **Pure REST API**: Removed Thymeleaf, MVC controllers, and static resources
-- ✅ **Cross-Origin Support**: CORS enabled for http://localhost:3000
-- ✅ **XML Support**: Legacy `/vets` endpoint returns XML using JAXB
-- ✅ **Validation**: Jakarta Bean Validation for API requests
-- ✅ **Error Handling**: Global exception handler with structured error responses
-- ✅ **Caching**: Caffeine cache for veterinarians list
-- ✅ **H2 Database**: In-memory database for development
+The application uses an H2 in-memory database (`jdbc:h2:mem:petclinic`, user `sa`, empty password).
 
-### Frontend Features
-- ✅ **Modern SPA**: Built with Next.js App Router and React
-- ✅ **Responsive UI**: React Bootstrap components
-- ✅ **Form Validation**: Client-side validation with Zod schemas
-- ✅ **Data Caching**: SWR for automatic revalidation and caching
-- ✅ **TypeScript**: Full type safety
-- ✅ **URL Compatibility**: Maintains original Spring MVC URL structure
-  - `/owners` - Owner search and list
-  - `/owners/{id}` - Owner details
-  - `/vets.html` - Veterinarians list
-  - `/vets` - XML API (proxied to Spring Boot)
-- ✅ **Clean Development**: DevTools indicators disabled for distraction-free coding
+- The schema is generated by Hibernate at startup (`drop-and-create`).
+- Seed data is loaded from `backend/src/main/resources/import.sql`.
+- Data is reset on every restart.
 
-## Database Configuration
+`backend/src/main/resources/db/h2/` is left over from the Spring Boot version and is not used.
 
-The application uses an H2 in-memory database for development.
+## Development
 
-- **H2 Console**: http://localhost:8080/h2-console
-- **JDBC URL**: Printed at startup (e.g., `jdbc:h2:mem:<uuid>`)
-- **Username**: `sa`
-- **Password**: (empty)
-
-Database schema is located in `backend/src/main/resources/db/h2/`.
+See [CLAUDE.md](CLAUDE.md) for architecture details and development notes.
 
 ## License
 
@@ -196,5 +181,5 @@ Apache License 2.0 - See [LICENSE.txt](LICENSE.txt)
 
 ## Original Project
 
-This is a fork/modification of the original Spring PetClinic:
+Based on the original Spring PetClinic:
 https://github.com/spring-projects/spring-petclinic
